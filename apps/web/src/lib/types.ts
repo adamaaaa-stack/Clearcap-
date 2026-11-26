@@ -30,6 +30,14 @@ export type TaintState =
   | { status: "CLEAN" }
   | { status: "TAINTED_EXTERNAL"; source_tool: string; since_ms: number };
 
+export interface PasskeyAttestation {
+  credential_id: string;
+  challenge_hash: string;
+  expires_at_ms: number;
+  verified_by_server: boolean;
+  assertion_digest: string;
+}
+
 export interface VaultPolicy {
   vault_id: string;
   firewall_enabled: boolean;
@@ -48,6 +56,10 @@ export interface VaultPolicy {
   pinned_solana_recipient: string;
   pinned_mcp_tools: Record<string, string>;
   require_hardware_passkey_for_escalation: boolean;
+  enforce_production_mode?: boolean;
+  max_bridge_per_tx_usdc?: number | null;
+  trusted_passkey_ids?: string[];
+  max_clock_skew_ms?: number;
 }
 
 export interface LedgerState {
@@ -57,6 +69,10 @@ export interface LedgerState {
   drip_history: SpendRecord[];
   taint: TaintState;
   soft_frozen: boolean;
+  seen_proposal_ids?: string[];
+  last_trace_hash?: string | null;
+  last_evaluated_ms?: number;
+  tainted_spend_usdc?: number;
 }
 
 export interface AgentProposal {
@@ -74,6 +90,7 @@ export interface AgentProposal {
   mcp_tool_definition?: Record<string, unknown> | null;
   mcp_tool_schema_hash?: string | null;
   escalation_proof_type: EscalationProofType;
+  escalation_attestation?: PasskeyAttestation | null;
   raw_prompt_context?: string | null;
 }
 

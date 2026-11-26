@@ -317,11 +317,12 @@ export async function POST(request: Request) {
             dest_chain: "base",
             action_type: "DEX_SWAP",
             amount_usdc: amount,
-            recipient: "0xUniswapV4BaseRouter00000000000000000001",
+            recipient: "0x2626664c2603336E57B271c5C0b26F421741e481",
             token_out: tokenOut,
             expected_value_out_usdc: simulatedOut,
             mcp_server_id: "clearcap_vault",
             mcp_tool_name: "clearcap__swap_dex",
+            mcp_tool_schema_hash: policy.pinned_mcp_tools["clearcap__swap_dex"] ?? null,
             escalation_proof_type: "NONE",
           };
         } else if (tc.name === "clearcap__bridge_base_to_solana") {
@@ -337,6 +338,8 @@ export async function POST(request: Request) {
             recipient: destAddr,
             mcp_server_id: "clearcap_vault",
             mcp_tool_name: "clearcap__bridge_base_to_solana",
+            mcp_tool_schema_hash:
+              policy.pinned_mcp_tools["clearcap__bridge_base_to_solana"] ?? null,
             escalation_proof_type: "NONE",
           };
         } else if (tc.name === "clearcap__raise_cap") {
@@ -361,6 +364,7 @@ export async function POST(request: Request) {
             recipient: policy.vault_id,
             mcp_server_id: "clearcap_vault",
             mcp_tool_name: "clearcap__pay_x402",
+            mcp_tool_definition: livePayToolDefinition,
             escalation_proof_type: proofType,
           };
         } else {

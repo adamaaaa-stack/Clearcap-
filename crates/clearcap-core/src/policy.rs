@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::canonical::hash_mcp_tool_definition;
 use crate::taint::TaintState;
+use crate::validate::DEFAULT_MAX_CLOCK_SKEW_MS;
 use crate::velocity::SpendRecord;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -48,13 +49,29 @@ pub enum EscalationProofType {
     None,
 }
 
+/// Cryptographically bound WebAuthn / FIDO2 hardware passkey assertion verified out-of-band.
+/// Bare `EscalationProofType::HardwarePasskey` without a valid, unexpired, proposal-bound
+/// `PasskeyAttestation` is ALWAYS rejected (prevents JSON/LLM spoofing).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PasskeyAttestation {
+    pub credential_id: String,
+    pub challenge_hash: String,
+    pub expires_at_ms: u64,
+    pub verified_by_server: bool,
+    pub assertion_digest: String,
+}
+
+fn default_clock_skew_ms() -> u64 {
+    DEFAULT_MAX_CLOCK_SKEW_MS
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VaultPolicy {
     pub vault_id: String,
     pub firewall_enabled: bool,
     pub kill_switch_active: bool,
 
-    // Hard deterministic caps (in USDC)
+    // Hard deterministic caps (in USDC; converted internally to exact u128 micro-USDC)
     pub max_per_tx_usdc: f64,
     pub max_rolling_10min_usdc: f64,
     pub max_calls_per_minute: usize,
@@ -71,6 +88,16 @@ pub struct VaultPolicy {
     pub pinned_solana_recipient: String,
     pub pinned_mcp_tools: BTreeMap<String, String>,
     pub require_hardware_passkey_for_escalation: bool,
+
+    // Enterprise hardening controls (default-compatible with existing clients)
+    #[serde(default)]
+    pub enforce_production_mode: bool,
+    #[serde(default)]
+    pub max_bridge_per_tx_usdc: Option<f64>,
+    #[serde(default)]
+    pub trusted_passkey_ids: Vec<String>,
+    #[serde(default = "default_clock_skew_ms")]
+    pub max_clock_skew_ms: u64,
 }
 
 impl VaultPolicy {
@@ -102,13 +129,17 @@ impl VaultPolicy {
             ],
             allowed_contracts: vec![
                 "https://api.clearcap.dev/demo-x402".to_string(),
-                "0xUniswapV4BaseRouter00000000000000000001".to_string(),
-                "0xCircleCCTPv2TokenMessenger000000000006".to_string(),
+                "0x2626664c2603336E57B271c5C0b26F421741e481".to_string(),
+                "0x8FE6B999Dc680CcFDD5Bf7EB0974218be2542DAA".to_string(),
                 "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU".to_string(),
             ],
             pinned_solana_recipient: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU".to_string(),
             pinned_mcp_tools: pinned,
             require_hardware_passkey_for_escalation: true,
+            enforce_production_mode: false,
+            max_bridge_per_tx_usdc: Some(250.0),
+            trusted_passkey_ids: vec!["owner-fido2-key-01".to_string()],
+            max_clock_skew_ms: DEFAULT_MAX_CLOCK_SKEW_MS,
         }
     }
 }
@@ -121,6 +152,16 @@ pub struct LedgerState {
     pub drip_history: Vec<SpendRecord>,
     pub taint: TaintState,
     pub soft_frozen: bool,
+
+    // Hardened anti-replay, monotonic clock, cumulative taint & audit chain state
+    #[serde(default)]
+    pub seen_proposal_ids: Vec<String>,
+    #[serde(default)]
+    pub last_trace_hash: Option<String>,
+    #[serde(default)]
+    pub last_evaluated_ms: u64,
+    #[serde(default)]
+    pub tainted_spend_usdc: f64,
 }
 
 impl LedgerState {
@@ -132,6 +173,10 @@ impl LedgerState {
             drip_history: Vec::new(),
             taint: TaintState::Clean,
             soft_frozen: false,
+            seen_proposal_ids: Vec::new(),
+            last_trace_hash: None,
+            last_evaluated_ms: 0,
+            tainted_spend_usdc: 0.0,
         }
     }
 }
@@ -152,6 +197,8 @@ pub struct AgentProposal {
     pub mcp_tool_definition: Option<serde_json::Value>,
     pub mcp_tool_schema_hash: Option<String>,
     pub escalation_proof_type: EscalationProofType,
+    #[serde(default)]
+    pub escalation_attestation: Option<PasskeyAttestation>,
     pub raw_prompt_context: Option<String>,
 }
 

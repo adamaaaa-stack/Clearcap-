@@ -174,6 +174,8 @@ export async function POST(request: Request) {
         recipient: body.solanaRecipient,
         mcp_server_id: "clearcap_vault",
         mcp_tool_name: "clearcap__bridge_base_to_solana",
+        mcp_tool_schema_hash:
+          body.policy.pinned_mcp_tools["clearcap__bridge_base_to_solana"] ?? null,
         escalation_proof_type: "NONE",
       };
 
