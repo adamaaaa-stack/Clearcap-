@@ -134,7 +134,9 @@ export function SafetyFlipGrid() {
                       </div>
 
                       <div className="flex items-end justify-between gap-4">
-                        <p className={`text-[13px] font-mono-tabular opacity-80`}>{card.metric}</p>
+                        <p className="text-[13.5px] font-display font-medium tabular-nums opacity-85">
+                          {card.metric}
+                        </p>
                         <span
                           className={`w-11 h-11 rounded-full shrink-0 inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${card.btnClass}`}
                           aria-label="Flip card for technical details"
@@ -162,7 +164,9 @@ export function SafetyFlipGrid() {
                       </div>
 
                       <div className="flex items-end justify-between gap-4">
-                        <p className="text-[12.5px] font-mono-tabular opacity-80">{card.metric}</p>
+                        <p className="text-[13px] font-display font-medium tabular-nums opacity-85">
+                          {card.metric}
+                        </p>
                         <span
                           className={`w-11 h-11 rounded-full shrink-0 inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${card.btnClass}`}
                           aria-label="Close technical details"

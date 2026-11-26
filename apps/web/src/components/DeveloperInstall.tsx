@@ -89,16 +89,9 @@ export function DeveloperInstall() {
             <div className="lg:col-span-7">
               <div className="rounded-[24px] bg-[#202124] text-white overflow-hidden chrome-shadow">
                 <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                    </div>
-                    <span className="text-[13px] font-mono-tabular text-white/70">
-                      {active.codeTitle}
-                    </span>
-                  </div>
+                  <span className="text-[13.5px] font-display font-medium text-white/80">
+                    {active.codeTitle}
+                  </span>
                   <button
                     type="button"
                     onClick={handleCopy}

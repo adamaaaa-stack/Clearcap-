@@ -82,7 +82,7 @@ export function NavBar() {
     <>
       {/* Chrome-style 64px top bar that slides away smoothly on scroll-down */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 h-16 bg-white/95 backdrop-blur-md border-b border-[#DADCE0]/60 transition-transform duration-300 ease-out ${
+        className={`fixed top-0 left-0 right-0 z-50 h-16 bg-white border-b border-[#ECEEF1] transition-transform duration-300 ease-out ${
           headerHidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
@@ -137,8 +137,8 @@ export function NavBar() {
       <div
         className={`fixed left-1/2 -translate-x-1/2 z-40 transition-all ease-out ${
           showJumpPill && headerHidden
-            ? "top-4 opacity-100 scale-100 duration-300 pointer-events-auto"
-            : "top-2 opacity-0 scale-95 duration-150 pointer-events-none"
+            ? "top-4 opacity-100 visible scale-100 duration-300 pointer-events-auto"
+            : "top-2 opacity-0 invisible scale-95 duration-150 pointer-events-none"
         }`}
       >
         <div className="bg-white/95 backdrop-blur-md rounded-full p-1.5 chrome-pill-shadow border border-[#DADCE0]/70 flex items-center gap-1">

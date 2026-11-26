@@ -3,7 +3,7 @@
 :root {
   --font-display: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --canvas: #ffffff;
   --surface-grey: #f8f9fa;
   --ink: #202124;

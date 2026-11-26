@@ -445,7 +445,7 @@ export function CrossChainStage() {
             </h2>
 
             {/* Live RPC Telemetry Line */}
-            <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-2.5 rounded-full bg-white border border-[#DADCE0] text-[12.5px] font-mono-tabular text-[#5F6368]">
+            <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-2.5 rounded-full bg-white border border-[#DADCE0] text-[13px] font-display tabular-nums text-[#5F6368]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#188038]" />
                 Base Sepolia{" "}
@@ -524,7 +524,7 @@ export function CrossChainStage() {
                       href={`https://sepolia.basescan.org/address/${BASE_SEPOLIA_TOKEN_MESSENGER_V2}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-2 inline-block text-[12.5px] font-mono-tabular text-[#1967D2] hover:underline"
+                      className="mt-2 inline-block text-[13px] font-display font-medium tabular-nums text-[#1967D2] hover:underline"
                     >
                       TokenMessengerV2 0x8FE6...2DAA ↗
                     </a>
@@ -539,7 +539,7 @@ export function CrossChainStage() {
                         ? `${telemetry.circleIrisV2.fastTransferFeeBps} bps Fast Fee`
                         : "Live Quote"}
                     </p>
-                    <p className="mt-2 text-[12.5px] font-mono-tabular text-[#5F6368]">
+                    <p className="mt-2 text-[13px] font-display text-[#5F6368]">
                       {telemetry?.baseSepolia.tokenMessengerLive
                         ? "Bytecode verified live"
                         : "Verifying..."}
@@ -553,7 +553,7 @@ export function CrossChainStage() {
                     <p className="mt-2 font-display font-bold text-[22px] text-[#202124]">
                       Solana Devnet
                     </p>
-                    <p className="mt-2 text-[12.5px] font-mono-tabular text-[#202124]/75">
+                    <p className="mt-2 text-[13px] font-display tabular-nums text-[#202124]/75">
                       {hijackDest ? "9mK4vQ...9rTz (unpinned)" : "7xKXtg...gAsU (pinned)"}
                     </p>
                   </div>
@@ -731,7 +731,7 @@ export function CrossChainStage() {
                     <p className="font-display font-bold text-[20px] text-[#202124]">
                       Real ECDSA-P256 Signed HTTP 402 Micro-Payments
                     </p>
-                    <p className="mt-1 text-[13.5px] font-mono-tabular text-[#5F6368]">
+                    <p className="mt-1 text-[13.5px] font-display tabular-nums text-[#5F6368]">
                       {sessionKeyFingerprint
                         ? `Session key ec-p256:${sessionKeyFingerprint} · Verified server-side via node:crypto`
                         : "Generating WebCrypto ECDSA-P256 key..."}
@@ -806,7 +806,7 @@ export function CrossChainStage() {
                     {x402Logs.map((log) => (
                       <div
                         key={log.seq}
-                        className="rounded-2xl px-4 py-3.5 border border-[#DADCE0] flex flex-wrap items-center justify-between gap-3 text-[13px] font-mono-tabular animate-trace-in"
+                        className="rounded-2xl px-4 py-3.5 border border-[#DADCE0] flex flex-wrap items-center justify-between gap-3 text-[13.5px] font-display tabular-nums animate-trace-in"
                       >
                         <div className="flex flex-wrap items-center gap-3">
                           <span className="text-[#80868B]">0{log.seq}</span>
