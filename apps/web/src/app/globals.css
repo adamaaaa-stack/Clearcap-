@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Google Sans Flex", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --canvas: #ffffff;
+  --surface-grey: #f8f9fa;
+  --ink: #202124;
+  --ink-secondary: #5f6368;
+  --ink-muted: #80868b;
+  --blue: #1a73e8;
+  --blue-hover: #185abc;
+  --blue-deep: #174ea6;
+  --blue-link: #1967d2;
+  --blue-tint: #e8f0fe;
+  --green: #188038;
+  --green-tint: #ceead6;
+  --yellow-card: #fde293;
+  --yellow-tint: #fef7e0;
+  --coral: #d93025;
+  --coral-tint: #fce8e6;
+  --hairline: #dadce0;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chrome-signature per-character staggered bounce-in for the morphing hero pill */
+@keyframes charBounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(55%) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-6%) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pillIconPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes traceSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-char-bounce {
+  display: inline-block;
+  animation: charBounceIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pill-icon {
+  animation: pillIconPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-trace-in {
+  animation: traceSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal helper */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-char-bounce,
+  .animate-pill-icon,
+  .animate-trace-in {
+    animation: none;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Chrome-inspired diffuse shadows & crisp card borders */
+.chrome-shadow {
+  box-shadow:
+    0 1px 2px rgba(32, 33, 36, 0.08),
+    0 12px 32px rgba(32, 33, 36, 0.07);
+}
+
+.chrome-pill-shadow {
+  box-shadow:
+    0 1px 2px rgba(32, 33, 36, 0.14),
+    0 4px 16px rgba(32, 33, 36, 0.1);
+}
+
+.chrome-card-border {
+  border: 1px solid #dadce0;
+}
+
+.smooth-ease {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 280ms;
+}
+
+/* Clean Google Blue slider */
+input[type="range"].clearcap-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #d2e3fc;
+  outline: none;
+}
+
+input[type="range"].clearcap-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1a73e8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(26, 115, 232, 0.35);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+input[type="range"].clearcap-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}

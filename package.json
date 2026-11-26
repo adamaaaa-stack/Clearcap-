@@ -1,0 +1,12 @@
+{
+  "name": "clearcap",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:wasm": "cargo build --release --target wasm32-unknown-unknown -p clearcap-wasm && cp target/wasm32-unknown-unknown/release/clearcap_wasm.wasm apps/web/public/clearcap_core.wasm",
+    "test:rust": "cargo test --workspace",
+    "dev": "pnpm --filter @clearcap/web dev",
+    "build": "pnpm run build:wasm && pnpm --filter @clearcap/web build",
+    "typecheck": "pnpm --filter @clearcap/web typecheck"
+  }
+}
